@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Microcosmos de Inovação — Benjamin Constant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#1E3A2A; --forest-2:#16301F; --forest-3:#0D2014;
+  --clay:#B85A38; --clay-2:#9E4A2C; --clay-soft:#D98A66;
+  --sage:#C8D5C0; --cream:#EDECD5; --zebra:#E4E2CF; --paper:#F4F2E4;
+  --ink:#2C2A24; --ink-2:#6E6C63;
+  --teal:#2E7D72; --teal-bright:#46B3A2; --gold:#D9A441;
+  --serif:"Fraunces", Georgia, serif;
+  --sans:"Source Sans 3", system-ui, sans-serif;
+  --maxw:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:var(--sans); color:var(--ink); background:var(--forest-3);
+  overflow:hidden; -webkit-font-smoothing:antialiased;
+}
+.deck{position:fixed; inset:0; overflow:hidden}
+.track{display:flex; height:100%; width:100%; transition:transform .62s cubic-bezier(.76,0,.24,1)}
+.slide{
+  position:relative; flex:0 0 100vw; height:100vh; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:clamp(36px,6vw,110px); background:var(--cream);
+}
+.inner{width:100%; max-width:var(--maxw); margin:0 auto; position:relative; z-index:2}
+
+/* themes */
+.slide.dark{background:var(--forest); color:var(--paper)}
+.slide.dark .eyebrow{color:var(--gold)}
+.slide.dark .sub, .slide.dark .lead, .slide.dark li{color:#E7E4D2}
+.slide.dark .num-secondary{color:#CFE0CB}
+
+/* eyebrow / kicker */
+.eyebrow{
+  font-family:var(--sans); font-weight:700; letter-spacing:.22em; text-transform:uppercase;
+  font-size:clamp(11px,1.05vw,14px); color:var(--clay); margin-bottom:18px;
+  display:flex; align-items:center; gap:12px;
+}
+.eyebrow::before{content:""; width:34px; height:2px; background:currentColor; display:inline-block}
+
+h1{font-family:var(--serif); font-weight:600; line-height:1.02; letter-spacing:-.015em}
+h2{font-family:var(--serif); font-weight:600; line-height:1.04; letter-spacing:-.012em;
+   font-size:clamp(30px,4.6vw,62px); margin-bottom:10px}
+.message{font-family:var(--serif); font-style:italic; font-weight:500;
+   font-size:clamp(18px,2.2vw,30px); line-height:1.28; color:var(--clay-2); max-width:24ch}
+.slide.dark .message{color:var(--clay-soft)}
+.sub{font-size:clamp(15px,1.5vw,20px); color:var(--ink-2); line-height:1.5; margin-top:6px}
+.lead{font-size:clamp(16px,1.6vw,21px); line-height:1.6; color:var(--ink); max-width:62ch}
+
+ul.bullets{list-style:none; margin-top:26px; display:grid; gap:14px; max-width:60ch}
+ul.bullets li{position:relative; padding-left:30px; font-size:clamp(15px,1.45vw,19px); line-height:1.45}
+ul.bullets li::before{
+  content:""; position:absolute; left:2px; top:.62em; width:11px; height:11px; border-radius:50%;
+  background:var(--clay); box-shadow:0 0 0 4px rgba(184,90,56,.16);
+}
+.slide.dark ul.bullets li::before{background:var(--gold); box-shadow:0 0 0 4px rgba(217,164,65,.18)}
+strong{font-weight:700; color:inherit}
+
+/* layout helpers */
+.grid2{display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(30px,4vw,72px); align-items:center}
+.grid2.text-left{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+
+/* big numbers */
+.statrow{display:flex; flex-wrap:wrap; gap:clamp(20px,3vw,54px); margin-top:30px}
+.stat .v{font-family:var(--serif); font-weight:600; font-size:clamp(38px,5.4vw,76px); line-height:.95; color:var(--forest)}
+.slide.dark .stat .v{color:var(--gold)}
+.stat .v.clay{color:var(--clay)}
+.stat .l{font-size:clamp(12px,1.15vw,15px); color:var(--ink-2); margin-top:10px; max-width:22ch; line-height:1.35}
+.slide.dark .stat .l{color:#CFCDBE}
+
+/* cards */
+.cards{display:grid; gap:18px; margin-top:8px}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.cards.c3,.cards.c2{grid-template-columns:1fr}}
+.card{background:var(--paper); border:1px solid rgba(44,42,36,.10); border-radius:16px;
+  padding:22px 22px 24px; position:relative; overflow:hidden}
+.slide.dark .card{background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.12); color:var(--paper)}
+.card .dot{width:13px; height:13px; border-radius:50%; margin-bottom:14px}
+.card h3{font-family:var(--serif); font-weight:600; font-size:clamp(19px,2vw,26px); letter-spacing:-.01em}
+.card .tag{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2); margin:6px 0 12px}
+.slide.dark .card .tag{color:#B9C8B4}
+.card p{font-size:clamp(13px,1.25vw,15.5px); line-height:1.45; color:var(--ink)}
+.slide.dark .card p{color:#DEDCCE}
+.card .trac{margin-top:13px; font-size:12.5px; line-height:1.4; color:var(--teal); font-weight:600}
+.slide.dark .card .trac{color:var(--teal-bright)}
+
+/* pills / chips */
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+.chip{font-size:13.5px; font-weight:600; padding:9px 16px; border-radius:999px;
+  background:var(--sage); color:var(--forest); border:1px solid rgba(30,58,42,.14)}
+.slide.dark .chip{background:rgba(255,255,255,.08); color:var(--paper); border-color:rgba(255,255,255,.14)}
+
+/* quote */
+.quote{font-family:var(--serif); font-weight:500; font-style:italic;
+  font-size:clamp(24px,3.6vw,52px); line-height:1.18; letter-spacing:-.01em; max-width:20ch}
+.quote .mark{color:var(--clay); font-weight:700}
+.qby{margin-top:24px; font-family:var(--sans); font-style:normal; font-weight:600;
+  font-size:14px; letter-spacing:.04em; color:var(--ink-2)}
+.slide.dark .qby{color:#C9C7B8}
+
+/* cover */
+#s1{background:linear-gradient(150deg,#16301F 0%,#1E3A2A 45%,#163029 100%); color:var(--paper)}
+#s1 h1{font-size:clamp(44px,8vw,118px); font-weight:600}
+#s1 .titlewrap{position:relative; z-index:3}
+.cover-tag{font-family:var(--sans); font-weight:700; letter-spacing:.28em; text-transform:uppercase;
+  font-size:clamp(11px,1.1vw,14px); color:var(--gold); margin-bottom:26px}
+.cover-sub{font-size:clamp(16px,1.9vw,25px); color:#E7E4D2; margin-top:24px; max-width:34ch; line-height:1.4}
+.cover-rule{width:96px; height:4px; background:var(--clay); margin:34px 0; border-radius:2px}
+.cover-foot{position:absolute; left:clamp(36px,6vw,110px); right:clamp(36px,6vw,110px); bottom:clamp(34px,4.5vw,64px);
+  display:flex; justify-content:space-between; align-items:flex-end; z-index:3;
+  font-size:13px; letter-spacing:.04em; color:#CFE0CB}
+.brandmark{font-family:var(--serif); font-weight:700; font-size:17px; letter-spacing:.02em; color:var(--paper)}
+.brandmark b{color:var(--gold)}
+
+/* closing */
+#s15{background:linear-gradient(150deg,#0D2014 0%,#1E3A2A 60%,#243f2c 100%); color:var(--paper)}
+#s15 h2{font-size:clamp(34px,5.4vw,70px)}
+
+/* topo / river svg backdrops */
+.backdrop{position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.5}
+.backdrop.soft{opacity:.4}
+
+/* growth chart */
+.chartwrap{width:100%}
+svg .gridln{stroke:rgba(44,42,36,.12); stroke-width:1}
+.slide.dark svg .gridln{stroke:rgba(255,255,255,.12)}
+.area{fill:url(#areaGrad); opacity:0}
+.line{fill:none; stroke:var(--clay); stroke-width:4; stroke-linecap:round; stroke-linejoin:round;
+  stroke-dasharray:1400; stroke-dashoffset:1400}
+.dot-pt{fill:var(--forest); stroke:var(--cream); stroke-width:3; opacity:0}
+.slide.dark .dot-pt{fill:var(--gold); stroke:var(--forest)}
+.pt-val{font-family:var(--serif); font-weight:700; font-size:25px; fill:var(--forest); opacity:0}
+.slide.dark .pt-val{fill:var(--gold)}
+.pt-yr{font-family:var(--sans); font-weight:600; font-size:16px; fill:var(--ink-2)}
+.slide.dark .pt-yr{fill:#B9C8B4}
+.slide.active .area{animation:fadein .9s ease .5s forwards}
+.slide.active .line{animation:draw 1.6s cubic-bezier(.6,0,.2,1) .3s forwards}
+.slide.active .dot-pt{animation:pop .4s ease forwards}
+.slide.active .dot-pt:nth-of-type(1){animation-delay:.7s}
+.slide.active .dot-pt:nth-of-type(2){animation-delay:.95s}
+.slide.active .dot-pt:nth-of-type(3){animation-delay:1.2s}
+.slide.active .dot-pt:nth-of-type(4){animation-delay:1.45s}
+.slide.active .dot-pt:nth-of-type(5){animation-delay:1.7s}
+.slide.active .pt-val{animation:fadein .5s ease forwards}
+.slide.active .pt-val:nth-of-type(1){animation-delay:.8s}
+.slide.active .pt-val:nth-of-type(2){animation-delay:1.05s}
+.slide.active .pt-val:nth-of-type(3){animation-delay:1.3s}
+.slide.active .pt-val:nth-of-type(4){animation-delay:1.55s}
+.slide.active .pt-val:nth-of-type(5){animation-delay:1.8s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes fadein{to{opacity:1}}
+
+/* triad helix */
+.triad-node{fill:var(--paper); stroke:var(--clay); stroke-width:2.5}
+.triad-core{fill:var(--clay)}
+.triad-lbl{font-family:var(--serif); font-weight:600; font-size:21px; fill:var(--forest); text-anchor:middle}
+.triad-sub{font-family:var(--sans); font-size:13px; fill:var(--ink-2); text-anchor:middle}
+.triad-arc{fill:none; stroke:var(--teal); stroke-width:2.5; stroke-dasharray:6 7; opacity:.7}
+.core-lbl{font-family:var(--sans); font-weight:700; font-size:14px; fill:#fff; text-anchor:middle; letter-spacing:.05em}
+
+/* map */
+.map-node circle{fill:var(--paper); stroke:var(--teal); stroke-width:2.5}
+.map-node.hub circle{fill:var(--clay); stroke:var(--cream); stroke-width:4}
+.map-node text{font-family:var(--sans); font-weight:600; font-size:15px; fill:var(--paper)}
+.map-node .small{font-weight:400; font-size:12px; fill:#BcC8B4; fill:#BFCEB7}
+.map-link{stroke:var(--teal-bright); stroke-width:2; opacity:.65}
+.map-far{stroke:#9aa; stroke-width:1.6; stroke-dasharray:7 8; opacity:.7}
+
+/* shield layers */
+.layerstack{display:grid; gap:12px; margin-top:6px}
+.layer{display:flex; align-items:center; gap:18px; background:var(--paper);
+  border:1px solid rgba(44,42,36,.10); border-left:5px solid var(--clay); border-radius:12px; padding:15px 20px}
+.layer .ico{font-family:var(--serif); font-weight:700; font-size:20px; color:var(--clay); width:34px; text-align:center}
+.layer .lt{font-weight:700; font-size:clamp(14px,1.35vw,17px)}
+.layer .ld{font-size:13px; color:var(--ink-2); margin-top:2px; line-height:1.35}
+
+/* section number watermark */
+.wm{position:absolute; right:clamp(20px,4vw,70px); top:clamp(16px,4vh,48px);
+  font-family:var(--serif); font-weight:700; font-size:clamp(60px,9vw,150px);
+  color:rgba(44,42,36,.06); z-index:1; line-height:1}
+.slide.dark .wm{color:rgba(255,255,255,.06)}
+
+/* enter animations */
+.fx{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+.slide.active .fx{opacity:1; transform:none}
+.slide.active .fx{transition-delay:.12s}
+.slide.active .fx.d1{transition-delay:.22s}
+.slide.active .fx.d2{transition-delay:.34s}
+.slide.active .fx.d3{transition-delay:.46s}
+.slide.active .fx.d4{transition-delay:.58s}
+.slide.active .fx.d5{transition-delay:.7s}
+
+/* HUD */
+.hud{position:fixed; bottom:18px; left:0; right:0; z-index:50; display:flex; justify-content:center;
+  align-items:center; gap:18px; pointer-events:none}
+.dots{display:flex; gap:7px; pointer-events:auto}
+.dots button{width:8px; height:8px; border-radius:50%; border:none; background:rgba(244,242,228,.32);
+  cursor:pointer; padding:0; transition:.25s}
+.dots button.on{background:var(--gold); transform:scale(1.5)}
+.counter{position:fixed; bottom:16px; right:22px; z-index:50; font-size:12.5px; font-weight:600;
+  letter-spacing:.08em; color:rgba(244,242,228,.7); font-variant-numeric:tabular-nums}
+.brand-hud{position:fixed; bottom:16px; left:22px; z-index:50; font-family:var(--serif);
+  font-weight:700; font-size:13px; color:rgba(244,242,228,.55)}
+.progress{position:fixed; top:0; left:0; height:3px; background:var(--clay); z-index:60;
+  width:0; transition:width .5s ease}
+/* HUD adapts to slide theme: light slides get dark HUD */
+body.light-slide .counter,
+body.light-slide .brand-hud{color:rgba(44,42,36,.45)}
+body.light-slide .dots button{background:rgba(44,42,36,.20)}
+body.light-slide .dots button.on{background:var(--clay)}
+body.light-slide .help{color:rgba(44,42,36,.55); background:rgba(255,255,255,.45)}
+
+/* notes overlay */
+.notes{position:fixed; left:0; right:0; bottom:0; z-index:70; background:rgba(13,32,20,.96);
+  color:#E7E4D2; padding:20px 30px; font-size:15px; line-height:1.5; transform:translateY(110%);
+  transition:transform .35s ease; max-height:42vh; overflow:auto; border-top:3px solid var(--gold)}
+.notes.show{transform:none}
+.notes b{color:var(--gold); display:block; margin-bottom:6px; font-family:var(--sans); letter-spacing:.1em; font-size:12px}
+.help{position:fixed; top:14px; right:16px; z-index:50; font-size:11.5px; color:rgba(244,242,228,.55);
+  background:rgba(13,32,20,.4); padding:6px 12px; border-radius:999px; backdrop-filter:blur(4px);
+  transition:opacity .4s; pointer-events:none}
+
+@media(max-width:640px){
+  .slide{padding:30px 22px}
+  .statrow{gap:18px}
+}
+
+/* print -> PDF: one slide per page */
+@media print{
+  @page{size:1280px 720px; margin:0}
+  html,body{height:auto; overflow:visible; background:#fff}
+  .deck,.track{position:static; display:block; height:auto; transform:none!important}
+  .slide{width:100%; height:720px; page-break-after:always; break-after:page; box-shadow:none}
+  .fx,.area,.line,.dot-pt,.pt-val{opacity:1!important; transform:none!important; stroke-dashoffset:0!important}
+  .hud,.counter,.brand-hud,.progress,.help,.notes{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="help" id="help">← → navegar &nbsp;·&nbsp; F tela cheia &nbsp;·&nbsp; N notas &nbsp;·&nbsp; P imprimir/PDF</div>
+
+<div class="deck">
+<div class="track" id="track">
+
+<!-- 1 — COVER -->
+<section class="slide dark active" id="s1" data-notes="Esta não é a história de um projeto. É a prova de que o interior da floresta pode gerar ciência, renda e cooperação de fronteira. Abrimos com a ambição: da Amazônia para o mundo.">
+  <svg class="backdrop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#46B3A2" stroke-width="1.4" opacity="0.18">
+      <path d="M-50,640 C300,560 520,720 760,640 1000,560 1240,700 1500,600"/>
+      <path d="M-50,700 C300,620 520,780 760,700 1000,620 1240,760 1500,660"/>
+      <path d="M-50,760 C300,680 520,840 760,760 1000,680 1240,820 1500,720"/>
+    </g>
+    <g fill="none" stroke="#D9A441" stroke-width="1" opacity="0.10">
+      <path d="M-50,560 C320,500 540,640 780,560 1020,480 1260,620 1500,520"/>
+      <path d="M-50,820 C320,760 540,900 780,820 1020,740 1260,880 1500,780"/>
+    </g>
+  </svg>
+  <div class="titlewrap inner">
+    <div class="cover-tag">INPACTAS · UFAM · HERO</div>
+    <h1>O Microcosmos<br>de Inovação</h1>
+    <div class="cover-rule"></div>
+    <div class="cover-sub">Da Amazônia para o mundo — um modelo replicável de desenvolvimento integrado na fronteira Pan-Amazônica.</div>
+  </div>
+  <div class="cover-foot">
+    <div class="brandmark">i<b>N</b>pactas &nbsp;×&nbsp; HERO</div>
+    <div>Benjamin Constant · Alto Solimões · Tríplice Fronteira BR–PE–CO</div>
+  </div>
+</section>
+
+<!-- 2 — PROBLEMA -->
+<section class="slide" id="s2" data-notes="Estabeleça a tensão histórica e humana. A frase do ciclo da borracha/madeira é o coração emocional. O caso do pirarucu prova que o gargalo é governança, não capacidade produtiva.">
+  <div class="wm">01</div>
+  <div class="inner">
+    <div class="eyebrow fx">O ponto de partida</div>
+    <div class="grid2 text-left">
+      <div>
+        <h2 class="fx d1">Cinco séculos de subalternidade</h2>
+        <p class="message fx d2">A Amazônia sempre foi tratada como periferia a ser explorada. Queremos outro ciclo.</p>
+      </div>
+      <div>
+        <ul class="bullets">
+          <li class="fx d2">O ciclo da borracha não explorou a borracha — explorou o <strong>seringueiro</strong></li>
+          <li class="fx d3">O ciclo da madeira não explorou a madeira — explorou o <strong>madeireiro</strong></li>
+          <li class="fx d4">Falta <strong>governança, não recurso</strong>: pirarucu a R$18 = prejuízo de R$2.980; a R$23 = lucro de R$9.000</li>
+        </ul>
+        <div class="statrow" style="margin-top:34px">
+          <div class="stat fx d5"><div class="v clay">R$ 401 bi</div><div class="l">mercado global de pescado — capturar 1% do mercado nacional já vale R$1,25 mi/ano só para Atalaia</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 — MARCO 2022 -->
+<section class="slide dark" id="s3" data-notes="2022 é o pivô da narrativa. Enfatize a mudança de postura: de subalternidade/pedido para parceria/protagonismo. O termo 'microcosmo' nasce por oposição ao 'egosistema' das capitais.">
+  <div class="wm">02</div>
+  <div class="inner">
+    <div class="eyebrow fx">O marco catalisador</div>
+    <h2 class="fx d1">2022: a queda dos muros</h2>
+    <p class="message fx d2">UFAM e Prefeitura baixaram os muros e começaram a trabalhar juntas — a gênese do microcosmo.</p>
+    <div class="grid2 text-left" style="margin-top:30px; align-items:start">
+      <ul class="bullets">
+        <li class="fx d2">A academia passa a orientar a pesquisa para as <strong>demandas reais</strong> do território</li>
+        <li class="fx d3">Sem setor industrial denso, o <strong>SEBRAE</strong> injeta energia empreendedora e conecta ciência a mercado</li>
+        <li class="fx d4">Não é mais "mendigar" recurso — é parceria: <em>"vim aqui para abraçar e ser abraçado"</em></li>
+      </ul>
+      <div class="fx d4">
+        <div class="quote" style="font-size:clamp(22px,3vw,40px)"><span class="mark">“</span>A gente não é ecossistema.<br>A gente é <span class="mark">microcosmo</span>.<span class="mark">”</span></div>
+        <div class="qby">Microcosmo, não "egosistema" — troca real de energia contra as panelas isoladas das capitais</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — TRÍADE -->
+<section class="slide" id="s4" data-notes="Aqui mostramos a engenharia institucional. A frase 'inovação não é um prédio, é governança e fluxos' resume a metodologia Microcosmos (quíntuple hélice + bottom-up).">
+  <div class="wm">03</div>
+  <div class="inner">
+    <div class="grid2">
+      <div>
+        <div class="eyebrow fx">A engenharia</div>
+        <h2 class="fx d1">A tríade integradora</h2>
+        <p class="message fx d2">Universidade, Gestão Pública e Mercado operando como um só organismo.</p>
+        <ul class="bullets">
+          <li class="fx d3"><strong>UFAM / INPACTAS</strong> — ciência, incubação e talento</li>
+          <li class="fx d3"><strong>Prefeitura / SEMCTI</strong> — política pública, fundo e sandbox regulatório</li>
+          <li class="fx d4"><strong>SEBRAE</strong> — formação, SGTEC e conexão com o mercado</li>
+          <li class="fx d4">Inovação não é prédio: é <strong>governança, regras claras e fluxos</strong> entre os atores</li>
+        </ul>
+      </div>
+      <div class="fx d3">
+        <svg viewBox="0 0 460 440" width="100%" aria-label="Diagrama da tríade integradora">
+          <path class="triad-arc" d="M150,120 A170 170 0 0 1 310,120"/>
+          <path class="triad-arc" d="M330,150 A170 170 0 0 1 250,330"/>
+          <path class="triad-arc" d="M210,330 A170 170 0 0 1 130,150"/>
+          <line x1="230" y1="118" x2="230" y2="205" class="triad-arc"/>
+          <line x1="150" y1="300" x2="222" y2="240" class="triad-arc"/>
+          <line x1="310" y1="300" x2="238" y2="240" class="triad-arc"/>
+          <circle class="triad-core" cx="230" cy="222" r="46"/>
+          <text class="core-lbl" x="230" y="218">STARTUPS</text>
+          <text class="core-lbl" x="230" y="236" style="font-weight:400;font-size:11px">o microcosmo</text>
+          <circle class="triad-node" cx="230" cy="92" r="62"/>
+          <text class="triad-lbl" x="230" y="86">UFAM</text>
+          <text class="triad-sub" x="230" y="108">Ciência · Incubação</text>
+          <circle class="triad-node" cx="120" cy="320" r="62"/>
+          <text class="triad-lbl" x="120" y="314">Prefeitura</text>
+          <text class="triad-sub" x="120" y="336">SEMCTI · Fundo</text>
+          <circle class="triad-node" cx="340" cy="320" r="62"/>
+          <text class="triad-lbl" x="340" y="314">SEBRAE</text>
+          <text class="triad-sub" x="340" y="336">Mercado · SGTEC</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 — BLINDAGEM -->
+<section class="slide" id="s5" data-notes="Este é o diferencial que investidores e autoridades precisam entender: o modelo está blindado juridicamente. Não morre com a próxima eleição. O Fundo de 1% do ISS é autossustentável.">
+  <div class="wm">04</div>
+  <div class="inner">
+    <div class="grid2">
+      <div>
+        <div class="eyebrow fx">Blindagem institucional</div>
+        <h2 class="fx d1">Inovação que não morre na eleição</h2>
+        <p class="message fx d2">Pilares fundacionais que tornam o modelo resiliente a qualquer mudança de gestão.</p>
+        <div class="statrow fx d2">
+          <div class="stat"><div class="v">1ª</div><div class="l">secretaria plena de inovação municipal entre os 772 municípios da Amazônia Legal</div></div>
+          <div class="stat"><div class="v clay">R$ 600 mil</div><div class="l">arrecadados pelo Fundo Municipal de C&amp;T em 4 meses (1% do ISS)</div></div>
+        </div>
+      </div>
+      <div class="layerstack">
+        <div class="layer fx d2"><div class="ico">§</div><div><div class="lt">SEMCTI</div><div class="ld">Secretaria Municipal de Ciência, Tecnologia e Inovação — pioneira na Amazônia Legal</div></div></div>
+        <div class="layer fx d3"><div class="ico">⚖</div><div><div class="lt">Lei Municipal de Inovação</div><div class="ld">Conselho + Fundo nutrido por 1% do ISS</div></div></div>
+        <div class="layer fx d3"><div class="ico">⬡</div><div><div class="lt">Consórcio Solimões de Incubadoras</div><div class="ld">UFAM (Benjamin) + Mamirauá + INPA</div></div></div>
+        <div class="layer fx d4"><div class="ico">▤</div><div><div class="lt">Sandbox regulatório</div><div class="ld">ISS reduzido a 3% para empresas de base tecnológica</div></div></div>
+        <div class="layer fx d4"><div class="ico">✦</div><div><div class="lt">Inova Simples</div><div class="ld">Custo de patente de R$6.650/ano para R$1.000</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 — CURVA -->
+<section class="slide dark" id="s6" data-notes="O momento dos números duros. A curva é a prova de que o modelo funciona. 100% do Centelha é o número mais chocante. PIB +30%/ano por 3 anos é raríssimo no Brasil.">
+  <div class="wm">05</div>
+  <div class="inner">
+    <div class="eyebrow fx">A prova</div>
+    <h2 class="fx d1">De zero a 30: a curva que não para</h2>
+    <p class="message fx d2">Em quatro anos, a maior incubadora da Região Norte em CNPJs ativos.</p>
+    <div class="chartwrap fx d2" style="margin-top:14px">
+      <svg viewBox="0 0 1000 420" width="100%" aria-label="Curva de startups 2022 a 2026">
+        <defs>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B85A38" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#B85A38" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line class="gridln" x1="80" y1="360" x2="920" y2="360"/>
+        <line class="gridln" x1="80" y1="40"  x2="920" y2="40"/>
+        <path class="area" d="M80,360 L290,338.7 L500,242.7 L710,136 L920,40 L920,360 Z"/>
+        <polyline class="line" points="80,360 290,338.7 500,242.7 710,136 920,40"/>
+        <circle class="dot-pt" cx="80"  cy="360"   r="8"/>
+        <circle class="dot-pt" cx="290" cy="338.7" r="8"/>
+        <circle class="dot-pt" cx="500" cy="242.7" r="8"/>
+        <circle class="dot-pt" cx="710" cy="136"   r="9"/>
+        <circle class="dot-pt" cx="920" cy="40"    r="11"/>
+        <text class="pt-val" x="80"  y="340" text-anchor="middle">0</text>
+        <text class="pt-val" x="290" y="318" text-anchor="middle">2</text>
+        <text class="pt-val" x="500" y="222" text-anchor="middle">11</text>
+        <text class="pt-val" x="710" y="114" text-anchor="middle">21</text>
+        <text class="pt-val" x="920" y="22"  text-anchor="middle">30</text>
+        <text class="pt-yr" x="80"  y="392" text-anchor="middle">2022</text>
+        <text class="pt-yr" x="290" y="392" text-anchor="middle">2023</text>
+        <text class="pt-yr" x="500" y="392" text-anchor="middle">2024</text>
+        <text class="pt-yr" x="710" y="392" text-anchor="middle">2025</text>
+        <text class="pt-yr" x="920" y="392" text-anchor="middle">2026 · meta</text>
+      </svg>
+    </div>
+    <div class="statrow fx d5" style="margin-top:6px">
+      <div class="stat"><div class="v">100%</div><div class="l">das 21 startups aprovadas na 1ª fase do Centelha (21 de 21)</div></div>
+      <div class="stat"><div class="v">+30%/ano</div><div class="l">crescimento do PIB municipal por 3 anos seguidos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 — STARTUPS BIO -->
+<section class="slide" id="s7" data-notes="Mostre que a bioeconomia aqui é concreta e regenerativa. Aquaviridi é a prova de conceito mais avançada com tração real declarada — use-a como âncora de credibilidade.">
+  <div class="wm">06</div>
+  <div class="inner">
+    <div class="eyebrow fx">Startups-vitrine · I</div>
+    <h2 class="fx d1">Bioeconomia que regenera</h2>
+    <p class="message fx d2">Valor agregado sem derrubar um metro de floresta.</p>
+    <div class="cards c3" style="margin-top:26px">
+      <div class="card fx d2"><div class="dot" style="background:#2E7D72"></div><h3>PIRACY</h3><div class="tag">Piscicultura regenerativa</div><p>Tambaqui e pirarucu que refloresta área degradada em vez de desmatar — planta-piloto modular de filetagem com rastreabilidade.</p><div class="trac">19 → 40 t/ano até 2027, sem expandir área · Centelha Fase 1 aprovada</div></div>
+      <div class="card fx d3"><div class="dot" style="background:#D9A441"></div><h3>IPORÃ</h3><div class="tag">Óleos &amp; biorrepelentes</div><p>Extração a frio de óleos amazônicos (andiroba, copaíba, murumuru) e biorrepelente de camu-camu, rastreável desde a coleta.</p><div class="trac">Biorrepelente de camu-camu: 50% de eficácia em testes</div></div>
+      <div class="card fx d4"><div class="dot" style="background:#46B3A2"></div><h3>AQUAVIRIDI</h3><div class="tag">Biorrefinaria de microalgas</div><p>4 linhas de produto — farinha proteica, bioestimulantes, cosméticos e tratamento de efluentes. A mais madura do grupo.</p><div class="trac">4× produção · US$250 mil captados · 90% de eficiência de efluente</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 — STARTUPS TECH/INDÍGENA -->
+<section class="slide dark" id="s8" data-notes="Esta slide quebra o estereótipo. O empreendedor indígena que faz blockchain é a encarnação do microcosmo. 'Quem disse que um indígena Kokama não pode fazer blockchain? Faz.'">
+  <div class="wm">07</div>
+  <div class="inner">
+    <div class="eyebrow fx">Startups-vitrine · II</div>
+    <h2 class="fx d1">Saber ancestral encontra alta tecnologia</h2>
+    <div class="grid2 text-left" style="margin-top:22px; align-items:start">
+      <div>
+        <div class="cards c2" style="grid-template-columns:1fr">
+          <div class="card fx d2"><div class="dot" style="background:#B85A38"></div><h3>IKABEN</h3><div class="tag">Economia criativa indígena · Ticuna/Kokama</div><p>Serigrafia e plataforma de rastreabilidade de saberes com blockchain e IA.</p><div class="trac">+R$1,5 mi captado · vende em 16 estados e 6 países · 10% das vendas voltam à comunidade</div></div>
+          <div class="card fx d3"><div class="dot" style="background:#46B3A2"></div><h3>RHISA DataB</h3><div class="tag">Inteligência territorial · SaaS</div><p>Inteligência de mercado para a bioeconomia. A barreira competitiva são 5–7 anos de campo da INPACTAS, não o software.</p><div class="trac">Centelha nota 4,4/5 · TAM ≥R$30 mi/ano · contratos com Mamirauá</div></div>
+        </div>
+      </div>
+      <div class="fx d3">
+        <div class="quote" style="font-size:clamp(20px,2.7vw,34px)"><span class="mark">“</span>Foi-se o tempo em que meus parentes lutavam com arco e flecha. Eu uso agora a <span class="mark">ferramenta de vocês</span> para lutar pelos meus direitos.<span class="mark">”</span></div>
+        <div class="qby">— Empreendedor indígena Kokama, fundador da startup de serigrafia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 — FOMENTO -->
+<section class="slide" id="s9" data-notes="Para autoridades: recursos de CT&I são carimbados e não oneram a prefeitura. Para investidores: capacidade comprovada de captação diversificada (nacional + internacional).">
+  <div class="wm">08</div>
+  <div class="inner">
+    <div class="eyebrow fx">Impacto &amp; fomento</div>
+    <h2 class="fx d1">Captação real, não promessa</h2>
+    <p class="message fx d2">Mais de R$1,5 milhão no 1º ano — recursos carimbados que não oneram o caixa municipal.</p>
+    <div class="statrow fx d2" style="margin:26px 0 4px">
+      <div class="stat"><div class="v clay">R$ 1,5 mi+</div><div class="l">captado em editais nacionais no 1º ano</div></div>
+      <div class="stat"><div class="v">10</div><div class="l">cadernos técnicos com ISSN/DOI publicados</div></div>
+      <div class="stat"><div class="v">US$ 115 mil</div><div class="l">internacional: ProInnovate (Peru) + Fundação Ford</div></div>
+    </div>
+    <div class="chips">
+      <span class="chip fx d3">Centelha (FAPEAM/FINEP/CNPq)</span>
+      <span class="chip fx d3">Sinapse-Bio</span>
+      <span class="chip fx d3">SEBRAE Cidade Empreendedora</span>
+      <span class="chip fx d4">FINEP Bioeconomia</span>
+      <span class="chip fx d4">ProInnovate · Peru</span>
+      <span class="chip fx d4">Fundação Ford</span>
+      <span class="chip fx d4">NOREC · Noruega</span>
+    </div>
+    <p class="sub fx d5" style="margin-top:22px; font-style:italic">"O recurso de CT&amp;I vem carimbado: a gente escreveu em cima do edital — para bolsa, salário ou equipamento."</p>
+  </div>
+</section>
+
+<!-- 10 — VALIDAÇÃO MERCADO -->
+<section class="slide dark" id="s10" data-notes="A validação externa por marcas globais (Motorola) e instituições (Embrapii) confere credibilidade. Os dois devs indígenas full-stack do mundo é um fato de impacto mundial — destaque-o.">
+  <div class="wm">09</div>
+  <div class="inner">
+    <div class="eyebrow fx">Validação de mercado</div>
+    <h2 class="fx d1">Quando a indústria global bate à porta</h2>
+    <div class="grid2 text-left" style="margin-top:24px; align-items:center">
+      <div>
+        <div class="stat fx d2"><div class="v">2</div><div class="l" style="max-width:34ch; font-size:clamp(15px,1.5vw,19px); color:#E7E4D2">primeiros desenvolvedores full-stack <strong>indígenas do mundo</strong>, formados pela Motorola + ICOMP-UFAM (Web Academy)</div></div>
+      </div>
+      <div>
+        <ul class="bullets">
+          <li class="fx d3">Patrocínio <strong>Motorola</strong> do Ideatom renovado em 2026</li>
+          <li class="fx d3">Validação de mercado com <strong>Embrapii (Bioforest)</strong></li>
+          <li class="fx d4"><strong>CBA</strong> (Centro de Bionegócios da Amazônia): de "elefante branco" a vitrine — 10 salas ocupadas</li>
+        </ul>
+        <div class="chips">
+          <span class="chip fx d4">Motorola</span>
+          <span class="chip fx d4">Embrapii · Bioforest</span>
+          <span class="chip fx d5">ICOMP-UFAM</span>
+          <span class="chip fx d5">CBA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 — TRINACIONAL / MAPA -->
+<section class="slide dark" id="s11" data-notes="A inversão geográfica é o golpe de mestre da narrativa. Quem está isolado é Manaus, não Benjamin. A malha pan-amazônica desbloqueia macro-fundos globais.">
+  <div class="wm">10</div>
+  <div class="inner">
+    <div class="grid2">
+      <div>
+        <div class="eyebrow fx">Expansão trinacional</div>
+        <h2 class="fx d1">Fronteiras sem muros</h2>
+        <p class="message fx d2">Estamos mais perto de Lima e Bogotá do que de Manaus — a fronteira é vantagem, não periferia.</p>
+        <div class="statrow fx d2">
+          <div class="stat"><div class="v" style="color:var(--gold)">1.100 km</div><div class="l">de Manaus — contra <strong>6 km</strong> de Letícia (Colômbia)</div></div>
+          <div class="stat"><div class="v" style="color:var(--gold)">US$ 40 mil</div><div class="l">ProInnovate para entrada no mercado peruano</div></div>
+        </div>
+        <ul class="bullets" style="margin-top:18px">
+          <li class="fx d4">Incubação cruzada Brasil–Peru–Colômbia: mobilidade real de empreendimentos</li>
+          <li class="fx d4">Couro de pirarucu: ~R$50 em Lima vs. R$18 aqui — assimetria que a DataB explora</li>
+        </ul>
+      </div>
+      <div class="fx d3">
+        <svg viewBox="0 0 460 420" width="100%" aria-label="Mapa da tríplice fronteira">
+          <line class="map-far" x1="230" y1="220" x2="60" y2="40"/>
+          <text x="70" y="34" fill="#9aa" font-size="13" font-family="Source Sans 3">Manaus · 1.100 km</text>
+          <line class="map-link" x1="230" y1="220" x2="350" y2="120"/>
+          <line class="map-link" x1="230" y1="220" x2="120" y2="150"/>
+          <line class="map-link" x1="230" y1="220" x2="370" y2="300"/>
+          <line class="map-link" x1="230" y1="220" x2="110" y2="330"/>
+          <g class="map-node"><circle cx="350" cy="120" r="9"/><text x="365" y="118">Iquitos · PE</text><text x="365" y="136" class="small">~1 mi hab · CITE</text></g>
+          <g class="map-node"><circle cx="120" cy="150" r="9"/><text x="20" y="148">Bogotá · CO</text></g>
+          <g class="map-node"><circle cx="370" cy="300" r="9"/><text x="300" y="322">Letícia · CO</text><text x="300" y="340" class="small">6 km · SENA</text></g>
+          <g class="map-node"><circle cx="110" cy="330" r="9"/><text x="20" y="350">Lima · PE</text></g>
+          <g class="map-node hub"><circle cx="230" cy="220" r="16"/><text x="230" y="200" text-anchor="middle" font-weight="700">Benjamin Constant</text><text x="230" y="258" text-anchor="middle" class="small" fill="#D9A441">o microcosmo</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 — HERO -->
+<section class="slide" id="s12" data-notes="A HERO é o multiplicador. Posicione-a como o parceiro que conecta o microcosmo local às redes e fundos internacionais — o que transforma um caso local em um modelo de escala mundial.">
+  <div class="wm">11</div>
+  <div class="inner">
+    <div class="eyebrow fx">Redes globais</div>
+    <h2 class="fx d1">HERO: a ponte para o mundo</h2>
+    <p class="message fx d2">Transferência de metodologias de alto desempenho e acesso a redes globais de financiamento.</p>
+    <div class="cards c2" style="margin-top:26px">
+      <div class="card fx d2"><h3>Metodologia Microcosmos</h3><p>Quíntuple hélice + bottom-up, 5 componentes e 5 fases. Referência inspirada em Castilla/Piura (Peru) e adaptada à Amazônia.</p></div>
+      <div class="card fx d3"><h3>Aceleração trinacional</h3><p>A GeoAmazonia/HERO articula a incubação cruzada e o Fórum da Tríplice Fronteira.</p></div>
+      <div class="card fx d3"><h3>Imersão internacional</h3><p>Reino Unido — London Climate Action Week (UCL, Cambridge, UEA) — como vitrine global.</p></div>
+      <div class="card fx d4"><h3>Horizonte COP31</h3><p>O modelo posicionado como case de bioeconomia regenerativa na maior arena climática do planeta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 — VALIDAÇÃO INTERNACIONAL -->
+<section class="slide dark" id="s13" data-notes="A validação internacional fecha o argumento de credibilidade. O Fórum de maio é o evento âncora — acordos tripartites entre três países é um diferencial de alto valor político.">
+  <div class="wm">12</div>
+  <div class="inner">
+    <div class="eyebrow fx">Validação internacional</div>
+    <h2 class="fx d1">Case citado por três países</h2>
+    <p class="message fx d2">O modelo já é referência reconhecida pelo Brasil, pela Colômbia e pelo Peru.</p>
+    <div class="grid2 text-left" style="margin-top:26px; align-items:start">
+      <ul class="bullets">
+        <li class="fx d2">Citado como <strong>case de sucesso pelo Ministério do Meio Ambiente</strong> (Brasil)</li>
+        <li class="fx d3">Reconhecido em interlocuções oficiais com <strong>Colômbia e Peru</strong></li>
+        <li class="fx d3">Coincide com a <strong>Rede Bio Amazônia</strong> (Mamirauá, Goeldi, Humboldt, Sinchi)</li>
+      </ul>
+      <div class="card fx d4" style="border-left:5px solid var(--gold)">
+        <div class="tag" style="color:var(--gold)">Evento-âncora · maio 2026</div>
+        <h3 style="color:var(--paper)">1º Fórum do Microcosmo da Tríplice Fronteira</h3>
+        <p style="color:#DEDCCE">Acordos tripartites inéditos entre universidades, institutos e prefeituras dos três países — Benjamin Constant + Letícia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 — LABORATÓRIO VIVO -->
+<section class="slide" id="s14" data-notes="O ponto-chave para investidores e formuladores de política: isto não é um caso único e irrepetível. É um método replicável, já sendo aplicado na BR-319. Escala é a tese central.">
+  <div class="wm">13</div>
+  <div class="inner">
+    <div class="eyebrow fx">A tese</div>
+    <h2 class="fx d1">Um laboratório vivo, feito para replicar</h2>
+    <p class="message fx d2">Começar pequeno, validar com provas de conceito e replicar — o microcosmo é desenhado para escalar.</p>
+    <div class="grid2 text-left" style="margin-top:24px; align-items:center">
+      <ul class="bullets">
+        <li class="fx d2"><em>"Temos um mundo pequeno onde vamos testar e errar muita coisa"</em> — sandbox de políticas públicas</li>
+        <li class="fx d3">Inovação <strong>de baixo para cima</strong>: propostas locais (ProAmazônia) influenciaram a política federal</li>
+        <li class="fx d4">Modelo já em <strong>replicação ao longo da BR-319</strong> via TED com a UFAM</li>
+      </ul>
+      <div class="fx d3" style="text-align:center">
+        <div class="stat" style="display:inline-block; text-align:center"><div class="v clay" style="font-size:clamp(70px,11vw,150px)">16</div><div class="l" style="margin:0 auto; max-width:24ch; font-size:16px">municípios da BR-319 recebendo o modelo replicado</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 — FECHAMENTO -->
+<section class="slide dark" id="s15" data-notes="Encerre com a visão e o convite. Conecte de volta à abertura: começamos com 'da Amazônia para o mundo' e fechamos provando que é possível. Deixe o público com a sensação de oportunidade e urgência.">
+  <svg class="backdrop soft" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#46B3A2" stroke-width="1.4" opacity="0.16">
+      <path d="M-50,660 C300,580 520,740 760,660 1000,580 1240,720 1500,620"/>
+      <path d="M-50,720 C300,640 520,800 760,720 1000,640 1240,780 1500,680"/>
+    </g>
+  </svg>
+  <div class="inner">
+    <div class="eyebrow fx">A chamada</div>
+    <h2 class="fx d1">Da fronteira da floresta<br>para o mundo</h2>
+    <p class="message fx d2" style="max-width:30ch">Proteger a floresta e gerar desenvolvimento — com inovação e inclusão social.</p>
+    <ul class="bullets fx d3" style="margin-top:26px">
+      <li>Meta 2026: <strong>30 startups</strong> e o 1º Fórum da Tríplice Fronteira consolidado</li>
+      <li>Próximos passos: centros temáticos FINEP, fundos de bioeconomia e <strong>macro-fundos globais via HERO</strong></li>
+      <li>Um convite a parceiros, autoridades e investidores: ser parte da rede pan-amazônica</li>
+    </ul>
+  </div>
+  <div class="cover-foot">
+    <div class="brandmark">i<b>N</b>pactas &nbsp;×&nbsp; HERO &nbsp;·&nbsp; UFAM</div>
+    <div>Benjamin Constant · Alto Solimões — <em>daqui, mostramos ao mundo que é possível</em></div>
+  </div>
+</section>
+
+</div><!-- /track -->
+</div><!-- /deck -->
+
+<div class="hud"><div class="dots" id="dots"></div></div>
+<div class="counter" id="counter">01 / 15</div>
+<div class="brand-hud">Microcosmos · BC</div>
+<div class="notes" id="notes"><b>NOTA DO APRESENTADOR</b><span id="notesText"></span></div>
+
+<script>
+(function(){
+  const track=document.getElementById('track');
+  const slides=[...document.querySelectorAll('.slide')];
+  const dots=document.getElementById('dots');
+  const counter=document.getElementById('counter');
+  const progress=document.getElementById('progress');
+  const notes=document.getElementById('notes');
+  const notesText=document.getElementById('notesText');
+  const help=document.getElementById('help');
+  let i=0, notesOn=false;
+  const pad=n=>String(n+1).padStart(2,'0');
+
+  slides.forEach((s,idx)=>{
+    const b=document.createElement('button');
+    b.setAttribute('aria-label','Slide '+(idx+1));
+    b.addEventListener('click',()=>go(idx));
+    dots.appendChild(b);
+  });
+  const dotBtns=[...dots.children];
+
+  function go(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    track.style.transform='translateX('+(-i*100)+'vw)';
+    slides.forEach((s,idx)=>s.classList.toggle('active',idx===i));
+    dotBtns.forEach((d,idx)=>d.classList.toggle('on',idx===i));
+    counter.textContent=pad(i)+' / '+slides.length;
+    document.body.classList.toggle('light-slide',!slides[i].classList.contains('dark'));
+    progress.style.width=((i+1)/slides.length*100)+'%';
+    notesText.textContent=' '+(slides[i].dataset.notes||'');
+  }
+  function next(){go(i+1)} function prev(){go(i-1)}
+
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next();}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
+    else if(e.key==='Home'){go(0)} else if(e.key==='End'){go(slides.length-1)}
+    else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+    else if(e.key==='n'||e.key==='N'){notesOn=!notesOn;notes.classList.toggle('show',notesOn);}
+    else if(e.key==='p'||e.key==='P'){window.print();}
+  });
+
+  // touch swipe
+  let x0=null;
+  track.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  track.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){dx<0?next():prev();}x0=null;});
+
+  setTimeout(()=>help.style.opacity='0',5200);
+  go(0);
+})();
+</script>
+</body>
+</html>
